@@ -6,12 +6,23 @@
  * (XP events) and renders it below. Everything here is static/SEO-friendly;
  * interactivity is scoped to the dashboard subtree.
  */
+import Link from "next/link";
+import { Map } from "lucide-react";
 import { XpDashboard } from "@/components/xp/XpDashboard";
 
 export default function Home() {
   return (
     <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-50">
       <header className="mx-auto w-full max-w-xl px-4 pt-14 text-center">
+        <nav className="mb-8 flex justify-center">
+          <Link
+            href="/roadmaps"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-zinc-100"
+          >
+            <Map className="size-4 text-amber-500" />
+            Browse roadmaps
+          </Link>
+        </nav>
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-500">
           TechPath
         </p>

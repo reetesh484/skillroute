@@ -31,17 +31,17 @@ Flow: **recordXpEvent → localStorage → useSyncExternalStore → totalXp → 
 
 ---
 
-## Phase 2 — Roadmaps + progress tracking
+## Phase 2 — Roadmaps + progress tracking ✅ DONE
 
 Goal: browse roadmaps as interactive checklists with progress bars; progress persists for guests.
 
-- [ ] Roadmap content model as **DAG (adjacency list)**: `node { id, title, phase, resources[], prereqs[] }`
-- [ ] Seed ~10 core roadmaps (Frontend, Backend, Full Stack, System Design, Python, JS/TS, DevOps, DSA, SQL, React) from curated roadmap.sh structure + linked resources (free-first)
-- [ ] Node states: `done | in_progress | skipped` — flat map `progress[roadmapId][nodeId]`
-- [ ] localStorage persistence: one flat object keyed `"<roadmap>:<node>"` (KBs total)
-- [ ] Progress bar = `done / total`, weighted so prerequisite nodes > leaves
-- [ ] Roadmap graph UI: layered columns by depth (stage → stage), node cards + connector lines
-- [ ] Expand/collapse per node; mark descendants done
+- [x] Roadmap content model as **DAG (adjacency list)**: `node { id, title, phase, resources[], prereqs[] }`
+- [x] Seed 10 core roadmaps (Frontend, Backend, Full Stack, System Design, Python, JS/TS, DevOps, DSA, SQL, React) from curated roadmap.sh structure + linked resources (free-first)
+- [x] Node states: `done | in_progress | skipped` — flat map `progress[roadmapId][nodeId]`
+- [x] localStorage persistence: one flat object keyed `"<roadmap>:<node>"` (KBs total)
+- [x] Progress bar = `done / total`, weighted so prerequisite nodes > leaves
+- [x] Roadmap graph UI: layered columns by depth (stage → stage), node cards + connector lines
+- [x] Expand/collapse per node; mark descendants done
 
 Data structures: DAG adjacency list (roadmap), flat `Map` (user progress).
 

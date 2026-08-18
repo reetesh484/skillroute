@@ -22,7 +22,7 @@ A public, gamified learning platform where every tech roadmap is a living checkl
 | Phase | Description | Status |
 |---|---|---|
 | 1 | Scaffold + XP level system | ✅ Done |
-| 2 | Roadmaps + progress tracking | ⬜ Not started |
+| 2 | Roadmaps + progress tracking | ✅ Done |
 | 3 | Streaks + daily goals | ⬜ Not started |
 | 4 | Competency level ladders (L0–L6, S0–S4) | ⬜ Not started |
 | 5 | Review drills (spaced repetition) | ⬜ Not started |
@@ -40,13 +40,13 @@ A public, gamified learning platform where every tech roadmap is a living checkl
 - [x] Check-in action awarding XP
 - [x] Tests for threshold math
 
-### Phase 2 — Roadmaps + progress tracking
-- [ ] Roadmap DAG model (`prereqs`, phases, resources)
-- [ ] Seed ~10 core roadmaps (curated, free-first)
-- [ ] Node states `done | in_progress | skipped`
-- [ ] localStorage persistence
-- [ ] Progress bars (`done/total`, prereq-weighted)
-- [ ] Layered-column roadmap UI with node cards
+### Phase 2 — Roadmaps + progress tracking ✅
+- [x] Roadmap DAG model (`prereqs`, phases, resources)
+- [x] Seed 10 core roadmaps (curated, free-first)
+- [x] Node states `done | in_progress | skipped`
+- [x] localStorage persistence
+- [x] Progress bars (`done/total`, prereq-weighted)
+- [x] Layered-column roadmap UI with node cards
 
 ### Phase 3 — Streaks + daily goals
 - [ ] Activity log (event log) with unique per-user-per-day key

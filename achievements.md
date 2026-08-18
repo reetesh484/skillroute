@@ -33,3 +33,48 @@ of truth; your level, progress, and next-level target are all computed from it.
 
 **Rough flow:** press check-in → event saved to device → the level system
 re-reads the log → the UI redraws your level and progress bar.
+
+---
+
+## Phase 2 — Roadmaps + progress tracking ✅
+
+**What we set out to do:** turn roadmaps into living, interactive checklists
+that anyone can browse without an account, with progress that sticks around.
+
+**What got achieved:**
+
+- **Roadmaps to browse.** Ten of them — Frontend, Backend, Full Stack, System
+  Design, Python, JavaScript/TypeScript, DevOps, Data Structures & Algorithms,
+  SQL, and React. They're on their own page (linked from the home screen).
+- **Each roadmap is a real skill path, not a list.** Topics are ordered so
+  foundational things come first: each topic knows what it depends on, so the
+  app arranges topics into stages (stage 1 → stage 2 → …) the way
+  roadmap.sh does. The order is enforced by a "no loops" rule — a roadmap can
+  never tell you to learn B before A and A before B.
+- **Every topic is a checkbox with three states.** Done, In progress, or
+  Skipped. Click a card to open it; you can mark any state or skip a topic.
+- **Progress that persists.** Your ticks live in this device's browser
+  storage, exactly like your XP — no account, no server.
+- **Progress bars that tell the truth.** Each roadmap shows how far you are.
+  The math is *weighted*: early, foundational topics (the ones everything
+  else builds on) move the bar more than later, leaf topics — so "HTML done"
+  counts more than "optional bonus topic done".
+- **Bulk completion.** Any card has a "Complete below" button that marks that
+  topic *and every topic that depends on it* as done.
+- **Completed topics earn XP.** Finishing a topic logs a "roadmap node done"
+  event, which awards XP through the same system as check-ins — your level
+  counter on the home page goes up as you clear roadmaps.
+- **Bad roadmaps can't ship.** Automated checks validate all ten roadmaps:
+  no loops, no missing prerequisites, every topic used exactly once. A
+  broken seed fails the build instead of confusing a user.
+- **Tests.** 54 passing — DAG math (ordering, depth, layering, weights,
+  transitive dependents), progress weighting, storage writes, and the 10
+  real roadmaps as a validation suite.
+
+**Data shape (in one line):** each roadmap is a DAG where topics are nodes and
+"must be done first" links are edges; your progress is a flat list of
+`roadmap:topic → state` pairs stored on your device.
+
+**Rough flow:** open a roadmap → columns of topic cards by stage → click a card
+to expand it → mark it done → event saved → weighted progress bar + your XP
+recompute → everything redraws.
