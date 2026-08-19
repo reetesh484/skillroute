@@ -33,6 +33,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { ActivityFeed } from "./ActivityFeed";
 import { CheckInButton } from "./CheckInButton";
+import { HabitSection } from "./HabitSection";
 import { LevelProgressBar } from "./LevelProgressBar";
 import { LevelUpBanner } from "./LevelUpBanner";
 import { getLevel, getLevelInfo } from "@/lib/xp/levels";
@@ -132,6 +133,13 @@ export function XpDashboard() {
             checkedInToday={checkedInToday}
           />
         </div>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="mb-2 px-1 text-sm font-semibold uppercase tracking-wider text-zinc-500">
+          Habit
+        </h2>
+        <HabitSection events={events} />
       </section>
 
       <section className="mt-6">

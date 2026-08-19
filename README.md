@@ -23,7 +23,7 @@ A public, gamified learning platform where every tech roadmap is a living checkl
 |---|---|---|
 | 1 | Scaffold + XP level system | ✅ Done |
 | 2 | Roadmaps + progress tracking | ✅ Done |
-| 3 | Streaks + daily goals | ⬜ Not started |
+| 3 | Streaks + daily goals | ✅ Done |
 | 4 | Competency level ladders (L0–L6, S0–S4) | ⬜ Not started |
 | 5 | Review drills (spaced repetition) | ⬜ Not started |
 | 6 | Accounts + public profiles | ⬜ Not started |
@@ -48,12 +48,12 @@ A public, gamified learning platform where every tech roadmap is a living checkl
 - [x] Progress bars (`done/total`, prereq-weighted)
 - [x] Layered-column roadmap UI with node cards
 
-### Phase 3 — Streaks + daily goals
-- [ ] Activity log (event log) with unique per-user-per-day key
-- [ ] Timezone-safe "today"
-- [ ] Streak derivation (pure function over log)
-- [ ] Daily goal (target XP/day)
-- [ ] UI: streak flame, heatmap, goal ring
+### Phase 3 — Streaks + daily goals ✅
+- [x] Activity log (event log) with unique per-user-per-day key
+- [x] Timezone-safe "today"
+- [x] Streak derivation (pure function over log)
+- [x] Daily goal (target XP/day)
+- [x] UI: streak flame, heatmap, goal ring
 
 ### Phase 4 — Competency level ladders
 - [ ] Coding ladder L0–L6

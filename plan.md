@@ -47,16 +47,16 @@ Data structures: DAG adjacency list (roadmap), flat `Map` (user progress).
 
 ---
 
-## Phase 3 — Streaks + daily goals
+## Phase 3 — Streaks + daily goals ✅ DONE
 
 Goal: consistent daily habit loop.
 
-- [ ] **Activity log (event log):** append-only `(userId, date)` with unique per-user-per-day key. Streak = scan backward over consecutive days from today — recomputable, timezone-safe
-- [ ] "Today" computed in user's local timezone, never server UTC
-- [ ] Streak derivation: pure function over the log; cache result (Redis later, Phase 6)
-- [ ] Daily goal: target XP per day + completion state
-- [ ] UI: streak flame, heatmap calendar (GitHub-style), daily goal ring
-- [ ] Edge cases: midnight rollover, missed day resets streak, no double-credit same day
+- [x] **Activity log (event log):** append-only `(userId, date)` with unique per-user-per-day key. Streak = scan backward over consecutive days from today — recomputable, timezone-safe
+- [x] "Today" computed in user's local timezone, never server UTC
+- [x] Streak derivation: pure function over the log; cache result (Redis later, Phase 6)
+- [x] Daily goal: target XP per day + completion state
+- [x] UI: streak flame, heatmap calendar (GitHub-style), daily goal ring
+- [x] Edge cases: midnight rollover, missed day resets streak, no double-credit same day
 
 Data structures: append-only log table (`Set`/rows of dates), derived streak, `number` daily goal.
 

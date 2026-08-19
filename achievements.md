@@ -78,3 +78,42 @@ that anyone can browse without an account, with progress that sticks around.
 **Rough flow:** open a roadmap → columns of topic cards by stage → click a card
 to expand it → mark it done → event saved → weighted progress bar + your XP
 recompute → everything redraws.
+
+---
+
+## Phase 3 — Streaks + daily goals ✅
+
+**What we set out to do:** turn occasional learning into a daily habit — show
+consistency, make a daily target explicit, and celebrate sticking with it.
+
+**What got achieved:**
+
+- **A streak.** The app counts your consecutive active days — the days you
+  earned any XP — and shows it as a flame. Miss a day and the flame resets;
+  today still counts if you haven't acted yet (the streak is "alive" until
+  midnight).
+- **Personal best.** Your longest streak ever sits right next to the flame.
+- **Daily goal ring.** A circular progress ring shows today's XP against a
+  target you choose (default 100 XP, adjustable in 25-XP steps). It fills as
+  you check in and complete roadmap nodes, and shows "goal reached" when done.
+- **An activity heatmap.** A GitHub-style calendar of your last 16 weeks —
+  each square is a day, colored by how many actions you took. Hover to see
+  the date and count.
+- **One source of truth.** Nothing new is stored for streaks or the heatmap —
+  both are *computed* from the XP event log you already have (the "events in,
+  stats out" rule). The only new stored value is your goal number, because a
+  target is a choice, not a fact.
+- **Timezone-safe and honest.** "Today" and every day in the heatmap are your
+  local calendar days, not server time. Doing five things in one day counts as
+  one day (no double-credit); a day with nothing counts as a gap and breaks
+  the chain.
+- **Tests.** 77 passing, including the streak edge cases: midnight rollover,
+  missed-day reset, "today pending" grace, deduplication, and the goal store's
+  defaults/clamping/corruption handling.
+
+**Data shape (in one line):** streaks and heatmap are projections of the
+existing event log (a day is active if any event occurred that local day); the
+daily goal is one stored number.
+
+**Rough flow:** earn XP any day → the log gains a timestamped event → streak,
+today's XP, and the heatmap recompute from it → flame, ring, and grid redraw.
